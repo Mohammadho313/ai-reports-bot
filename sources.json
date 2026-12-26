@@ -1,7 +1,7 @@
 {
   "max_posts_per_run": 2,
   "min_score_to_publish": 7,
-  "attach_docx": false,
+  "include_poll_by_default": true,
   "feeds": [
     {
       "name": "OpenAI News & Safety",
@@ -9,12 +9,12 @@
       "category": "Lab Research & Safety"
     },
     {
-      "name": "Google DeepMind Blog",
+      "name": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
       "category": "Lab Research"
     },
     {
-      "name": "Anthropic News & Research (via Community RSS)",
+      "name": "Anthropic Research",
       "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml",
       "category": "Lab Research & Safety"
     },
@@ -29,9 +29,24 @@
       "category": "Academic Papers"
     },
     {
-      "name": "Simon Willison Weblog (AI)",
+      "name": "arXiv Machine Learning (cs.LG)",
+      "url": "https://rss.arxiv.org/rss/cs.LG",
+      "category": "Academic Papers"
+    },
+    {
+      "name": "Simon Willison (AI)",
       "url": "https://simonwillison.net/tags/ai/atom/",
-      "category": "AI Engineering & Analysis"
+      "category": "AI Engineering"
+    },
+    {
+      "name": "MIT Technology Review (AI)",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "category": "AI Journalism & Reports"
+    },
+    {
+      "name": "The Gradient",
+      "url": "https://thegradient.pub/rss/",
+      "category": "Deep Technical Analysis"
     }
   ]
 }
