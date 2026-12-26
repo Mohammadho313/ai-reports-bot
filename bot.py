@@ -206,7 +206,6 @@ def send_telegram_message(text: str) -> dict:
     }
     resp = requests.post(api_url, json=payload, timeout=20)
     if not resp.ok:
-        # Fallback without HTML if a malformed tag slipped through
         print(f"[WARN] HTML send failed ({resp.status_code}): {resp.text}. Retrying plain text...")
         plain = re.sub(r"<[^>]+>", "", text)
         resp = requests.post(
@@ -264,11 +263,9 @@ def main() -> int:
         seen_urls.add(item["url"])
         published_count += 1
 
-    # Mark all scanned candidates as seen so rejected low-score items are not re-evaluated forever
     for item in candidates:
         seen_urls.add(item["url"])
 
-    # Keep state file bounded to last 500 URLs
     state["seen_urls"] = list(seen_urls)[-500:]
     state["last_run"] = datetime.now(timezone.utc).isoformat()
     if not DRY_RUN:
