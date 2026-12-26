@@ -243,11 +243,7 @@ def main() -> int:
         print("[ERROR] TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL_ID is not set.")
         return 1
 
-    if GEMINI_API_KEY.startswith("AQ."):
-        print("[INFO] Detected Vertex AI Express Mode API key (AQ.*).")
-        client = genai.Client(vertexai=True, api_key=GEMINI_API_KEY)
-    else:
-        client = genai.Client(api_key=GEMINI_API_KEY)
+    client = genai.Client(api_key=GEMINI_API_KEY)
     selected = select_top_reports(client, candidates, max_posts=max_posts, min_score=min_score)
     print(f"[INFO] Gemini selected {len(selected)} report(s) to publish.")
 
