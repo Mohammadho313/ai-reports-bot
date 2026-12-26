@@ -2,8 +2,17 @@ name: Auto-Publish AI Reports to Telegram
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 7,13,18 * * *"
   workflow_dispatch:
+    inputs:
+      max_posts:
+        description: "Number of posts to publish in this run"
+        required: false
+        default: "2"
+      include_poll:
+        description: "Send an interactive poll at the end (true/false)"
+        required: false
+        default: "true"
 
 permissions:
   contents: write
@@ -30,6 +39,8 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           GEMINI_MODEL: "gemini-3.5-flash-lite"
           DRY_RUN: "false"
+          MAX_POSTS_OVERRIDE: ${{ github.event.inputs.max_posts }}
+          INCLUDE_POLL: ${{ github.event.inputs.include_poll }}
         run: python bot.py
 
       - name: Save updated state.json
