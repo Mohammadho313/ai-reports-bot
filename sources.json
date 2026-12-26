@@ -1,52 +1,52 @@
 {
   "max_posts_per_run": 2,
-  "min_score_to_publish": 7,
+  "min_score_to_publish": 8,
   "include_poll_by_default": true,
   "feeds": [
     {
       "name": "OpenAI News & Safety",
       "url": "https://openai.com/news/rss.xml",
-      "category": "Lab Research & Safety"
+      "category": "Safety & Frontier Labs"
     },
     {
       "name": "Google DeepMind",
       "url": "https://deepmind.google/blog/rss.xml",
-      "category": "Lab Research"
+      "category": "AI Science & Discoveries"
     },
     {
       "name": "Anthropic Research",
       "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml",
-      "category": "Lab Research & Safety"
-    },
-    {
-      "name": "Hugging Face Blog",
-      "url": "https://huggingface.co/blog/feed.xml",
-      "category": "Open Source AI"
-    },
-    {
-      "name": "arXiv AI (cs.AI)",
-      "url": "https://rss.arxiv.org/rss/cs.AI",
-      "category": "Academic Papers"
-    },
-    {
-      "name": "arXiv Machine Learning (cs.LG)",
-      "url": "https://rss.arxiv.org/rss/cs.LG",
-      "category": "Academic Papers"
-    },
-    {
-      "name": "Simon Willison (AI)",
-      "url": "https://simonwillison.net/tags/ai/atom/",
-      "category": "AI Engineering"
+      "category": "AI Safety & Misalignment"
     },
     {
       "name": "MIT Technology Review (AI)",
       "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
-      "category": "AI Journalism & Reports"
+      "category": "Mega-Projects & Deep Reports"
     },
     {
-      "name": "The Gradient",
-      "url": "https://thegradient.pub/rss/",
-      "category": "Deep Technical Analysis"
+      "name": "ScienceDaily (AI)",
+      "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
+      "category": "Scientific Discoveries"
+    },
+    {
+      "name": "TechCrunch (AI)",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "category": "Mega-Projects & Industry"
+    },
+    {
+      "name": "LessWrong (AI Alignment)",
+      "url": "https://www.lesswrong.com/feed.xml?view=curated-rss",
+      "category": "AI Control & Misalignment"
+    },
+    {
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "category": "Open Source Breakthroughs"
+    },
+    {
+      "name": "Simon Willison (AI)",
+      "url": "https://simonwillison.net/tags/ai/atom/",
+      "category": "AI Incidents & Analysis"
     }
   ]
 }

@@ -242,10 +242,16 @@ def select_top_reports(
     catalog_text = "\n".join(numbered)
 
     prompt = f"""
-You are the Chief Editor of a fast-growing Persian Telegram channel (@ai_reports2026) covering high-signal AI research reports, safety disclosures, frontier model releases, and major breakthroughs.
+You are the Chief Editor of a viral, high-signal Persian Telegram channel (@ai_reports2026) dedicated to the MOST FASCINATING stories in AI.
 
-Review the candidates below and pick at most {max_posts} of the MOST compelling, shareable, and diverse reports (avoid picking two items on the exact same narrow topic).
-Score each selected item from 1 to 10 (only include items with score >= {min_score}).
+Prioritize and give high scores (8-10) ONLY to stories that fit one of these 3 core pillars:
+1. 🚨 AI OUT OF CONTROL & SAFETY INCIDENTS: Misalignment reports, goal drift, scheming, reward hacking, autonomous agents bypassing guardrails, surprising/eerie emergent behaviors, or critical security failures.
+2. 🧬 AI SCIENTIFIC DISCOVERIES: Breakthroughs where AI discovers new drugs, materials, biological insights, math/physics solutions, climate/energy breakthroughs, or expands human science.
+3. 🏗️ AI MEGA-PROJECTS & FRONTIER LEAPS: Massive AI datacenters/supercomputers, next-gen chips, humanoid robotics milestones, national/global mega-initiatives, or jaw-dropping frontier model leaps.
+
+STRICTLY REJECT (score <= 5) boring/dry niche papers (e.g. minor finance benchmarks, routine UI updates, generic corporate PR, minor library patches).
+
+Review the candidates below and pick at most {max_posts} of the MOST jaw-dropping, shareable, diverse reports with score >= {min_score}.
 
 Return ONLY valid JSON:
 {{
@@ -253,6 +259,7 @@ Return ONLY valid JSON:
     {{
       "index": 0,
       "score": 9,
+      "pillar": "خروج از کنترل و ایمنی AI | کشف علمی با AI | ابرپروژه‌های AI",
       "reason": "Short reason"
     }}
   ]
@@ -283,6 +290,7 @@ Candidates:
         if isinstance(idx, int) and 0 <= idx < len(candidates) and score >= min_score:
             item = dict(candidates[idx])
             item["score"] = score
+            item["pillar"] = entry.get("pillar", "گزارش ویژه AI")
             item["reason"] = entry.get("reason", "")
             chosen.append(item)
 
@@ -292,23 +300,30 @@ Candidates:
 
 def generate_persian_telegram_post(client: genai.Client, item: dict, full_text: str) -> str:
     channel_tag = TELEGRAM_CHANNEL_ID or "@ai_reports2026"
+    pillar = item.get("pillar", "گزارش ویژه AI")
     prompt = f"""
-شما سردبیر حرفه‌ای و خلاق یک کانال تلگرام تخصصی فارسی ({channel_tag}) درباره مهم‌ترین گزارش‌ها و پژوهش‌های هوش مصنوعی هستید.
-بر اساس اطلاعات زیر، یک پست تلگرامی **بسیار خوانا، جذاب، دقیق و قابل فوروارد** به زبان فارسی استاندارد (با رعایت نیم‌فاصله) بنویسید.
+شما سردبیر خلاق و خوش‌قلم یک کانال تلگرام تخصصی و پرمخاطب فارسی ({channel_tag}) با تمرکز بر ۳ محور داغ هستید:
+1) 🚨 خروج هوش مصنوعی از کنترل و حوادث ایمنی (ناهمترازی، فریبکاری، رفتارهای غیرمنتظره عامل‌ها)
+2) 🧬 کشفیات علمی شگفت‌انگیز با هوش مصنوعی (پزشکی، زیست‌شناسی، فیزیک، مواد جدید)
+3) 🏗️ ابرپروژه‌ها و جهش‌های عظیم AI (ابررایانه‌ها، تراشه‌ها، رباتیک و مدل‌های نسل جدید)
+
+بر اساس اطلاعات زیر، یک پست تلگرامی **بسیار گیرا، کنجکاوی‌برانگیز، دقیق و فورواردشدنی** به فارسی روان (با رعایت نیم‌فاصله) بنویسید.
 
 قوانین بسیار مهم:
 - فقط از تگ‌های HTML مجاز تلگرام استفاده کنید: <b> و <i> و <a href="..."> و <code>.
 - از مارک‌داون مثل ** یا ## استفاده نکنید.
-- طول کل متن خروجی حداکثر ۷۵۰ کاراکتر باشد (تا به‌زیبایی زیر عکس کاور در کپشن تلگرام جا شود!).
+- طول کل متن خروجی حداکثر ۷۵۰ کاراکتر باشد (تا به‌زیبایی زیر عکس کاور جا شود).
 - ساختار پست:
-  1. یک تیتر قلاب‌دار و دقیق با ایموجی مرتبط داخل <b>...</b>
-  2. ۲ خط خلاصه جذاب و شفاف
-  3. <b>نکات کلیدی:</b> ۳ بولت کوتاه و پرمغز با علامت ▪️
-  4. یک خط کوتاه <b>چرا مهم است؟</b>
-  5. ۲ تا ۳ هشتگ مرتبط فارسی/انگلیسی
-- لینک منبع و آیدی کانال را خودمان اضافه می‌کنیم، نیازی به نوشتن آن‌ها نیست.
-- هیچ ادعایی که در متن نیست اضافه نکنید.
+  1. خط اول: تگ محور داخل <code>...</code> (مثلاً <code>🚨 خروج از کنترل و ایمنی AI</code> یا <code>🧬 کشف علمی با AI</code> یا <code>🏗️ ابرپروژه‌های AI</code>)
+  2. تیتر قلاب‌دار و جذاب (دقیق و بدون دروغ) داخل <b>...</b>
+  3. ۲ خط روایت جذاب از اصل ماجرا
+  4. <b>نکات کلیدی:</b> ۳ بولت کوتاه و خواندنی با ▪️
+  5. یک جمله کوتاه و تکان‌دهنده تحت عنوان <b>چرا مهم است؟</b>
+  6. ۲ تا ۳ هشتگ مرتبط فارسی/انگلیسی
+- لینک منبع و آیدی کانال را خودمان اضافه می‌کنیم.
+- هیچ ادعایی که در متن زیر نیست اضافه نکنید.
 
+محور پیشنهادی: {pillar}
 منبع: {item['source']}
 عنوان اصلی: {item['title']}
 متن/چکیده گزارش:
