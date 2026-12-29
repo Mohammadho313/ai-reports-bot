@@ -195,7 +195,7 @@ def generate_editorial_cover_card(source: str, category: str, title_en: str, sco
     return buf.getvalue()
 
 
-def collect_new_items(feeds: list[dict], seen_urls: set[str], per_feed_limit: int = 6) -> list[dict]:
+def collect_new_items(feeds: list[dict], seen_urls: set[str], per_feed_limit: int = 15) -> list[dict]:
     items: list[dict] = []
     for feed_cfg in feeds:
         feed_url = feed_cfg["url"]
