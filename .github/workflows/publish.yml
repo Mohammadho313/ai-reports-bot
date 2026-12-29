@@ -37,14 +37,14 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Setup Channel Branding (Bio, Avatar, Pinned Welcome)
-        if: ${{ github.event.inputs.setup_channel == 'true' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.setup_channel == 'true' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: python setup_channel.py
 
       - name: Run Gemini AI Reports Bot
-        if: ${{ github.event.inputs.max_posts != '0' }}
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.max_posts != '0' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
