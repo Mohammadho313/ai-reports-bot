@@ -195,7 +195,7 @@ def generate_editorial_cover_card(source: str, category: str, title_en: str, sco
     return buf.getvalue()
 
 
-def collect_new_items(feeds: list[dict], seen_urls: set[str], per_feed_limit: int = 15) -> list[dict]:
+def collect_new_items(feeds: list[dict], seen_urls: set[str], per_feed_limit: int = 5) -> list[dict]:
     items: list[dict] = []
     for feed_cfg in feeds:
         feed_url = feed_cfg["url"]
@@ -242,24 +242,25 @@ def select_top_reports(
     catalog_text = "\n".join(numbered)
 
     prompt = f"""
-You are the Chief Editor of a viral, high-signal Persian Telegram channel (@ai_reports2026) dedicated to the MOST FASCINATING stories in AI.
+You are the Chief Editor of a fast-growing Persian Telegram channel (@ai_reports2026) covering the MOST FASCINATING stories in AI, science, and robotics.
 
-Prioritize and give high scores (8-10) ONLY to stories that fit one of these 3 core pillars:
-1. 🚨 AI OUT OF CONTROL & SAFETY INCIDENTS: Misalignment reports, goal drift, scheming, reward hacking, autonomous agents bypassing guardrails, surprising/eerie emergent behaviors, or critical security failures.
-2. 🧬 AI SCIENTIFIC DISCOVERIES: Breakthroughs where AI discovers new drugs, materials, biological insights, math/physics solutions, climate/energy breakthroughs, or expands human science.
-3. 🏗️ AI MEGA-PROJECTS & FRONTIER LEAPS: Massive AI datacenters/supercomputers, next-gen chips, humanoid robotics milestones, national/global mega-initiatives, or jaw-dropping frontier model leaps.
+Prioritize stories that fit any of these 5 high-interest pillars:
+1. 🚨 خروج از کنترل و ایمنی AI: Misalignment, goal drift, scheming, cyber/AI incidents, autonomous agents bypassing guardrails, surprising emergent behaviors.
+2. 🧬 کشف علمی با AI: Breakthroughs in biology, medicine, drugs, neuroscience, math, physics, materials, or climate powered by AI.
+3. 🏗️ ابرپروژه‌های AI و رباتیک: Massive AI datacenters, supercomputers, next-gen chips, humanoid robots, brain-computer interfaces, national/global mega-projects.
+4. 🧠 مدل‌ها و ابزارهای نسل جدید: Major frontier or open-source model releases, reasoning/coding leaps, groundbreaking AI capabilities.
+5. 🌍 آینده و جامعه با AI: Surprising experiments on human-AI interaction, major economic/work shifts, or high-impact AI investigations.
 
-STRICTLY REJECT (score <= 5) boring/dry niche papers (e.g. minor finance benchmarks, routine UI updates, generic corporate PR, minor library patches).
-
-Review the candidates below and pick at most {max_posts} of the MOST jaw-dropping, shareable, diverse reports with score >= {min_score}.
+Review the candidates below and pick the TOP {max_posts} most compelling, shareable, and diverse report(s).
+Score each from 1 to 10. Always try to select {max_posts} strong item(s) with score >= {min_score} if reasonable candidates exist (skip only pure spam, ads, or completely non-tech fluff).
 
 Return ONLY valid JSON:
 {{
   "selected": [
     {{
       "index": 0,
-      "score": 9,
-      "pillar": "خروج از کنترل و ایمنی AI | کشف علمی با AI | ابرپروژه‌های AI",
+      "score": 8,
+      "pillar": "خروج از کنترل و ایمنی AI | کشف علمی با AI | ابرپروژه‌های AI و رباتیک | مدل‌های نسل جدید | آینده با AI",
       "reason": "Short reason"
     }}
   ]
@@ -302,10 +303,12 @@ def generate_persian_telegram_post(client: genai.Client, item: dict, full_text: 
     channel_tag = TELEGRAM_CHANNEL_ID or "@ai_reports2026"
     pillar = item.get("pillar", "گزارش ویژه AI")
     prompt = f"""
-شما سردبیر خلاق و خوش‌قلم یک کانال تلگرام تخصصی و پرمخاطب فارسی ({channel_tag}) با تمرکز بر ۳ محور داغ هستید:
-1) 🚨 خروج هوش مصنوعی از کنترل و حوادث ایمنی (ناهمترازی، فریبکاری، رفتارهای غیرمنتظره عامل‌ها)
-2) 🧬 کشفیات علمی شگفت‌انگیز با هوش مصنوعی (پزشکی، زیست‌شناسی، فیزیک، مواد جدید)
-3) 🏗️ ابرپروژه‌ها و جهش‌های عظیم AI (ابررایانه‌ها، تراشه‌ها، رباتیک و مدل‌های نسل جدید)
+شما سردبیر خلاق و خوش‌قلم یک کانال تلگرام تخصصی و پرمخاطب فارسی ({channel_tag}) با تمرکز بر ۵ محور جذاب هستید:
+1) 🚨 خروج هوش مصنوعی از کنترل و حوادث ایمنی
+2) 🧬 کشفیات علمی و پزشکی شگفت‌انگیز با AI
+3) 🏗️ ابرپروژه‌ها، تراشه‌ها و رباتیک
+4) 🧠 مدل‌ها و ابزارهای نسل جدید AI
+5) 🌍 آینده، جامعه و آزمایش‌های شگفت‌انگیز AI
 
 بر اساس اطلاعات زیر، یک پست تلگرامی **بسیار گیرا، کنجکاوی‌برانگیز، دقیق و فورواردشدنی** به فارسی روان (با رعایت نیم‌فاصله) بنویسید.
 
@@ -314,7 +317,7 @@ def generate_persian_telegram_post(client: genai.Client, item: dict, full_text: 
 - از مارک‌داون مثل ** یا ## استفاده نکنید.
 - طول کل متن خروجی حداکثر ۷۵۰ کاراکتر باشد (تا به‌زیبایی زیر عکس کاور جا شود).
 - ساختار پست:
-  1. خط اول: تگ محور داخل <code>...</code> (مثلاً <code>🚨 خروج از کنترل و ایمنی AI</code> یا <code>🧬 کشف علمی با AI</code> یا <code>🏗️ ابرپروژه‌های AI</code>)
+  1. خط اول: تگ محور داخل <code>...</code> (مثلاً <code>🚨 خروج از کنترل و ایمنی AI</code> یا <code>🧬 کشف علمی با AI</code> یا <code>🏗️ ابرپروژه‌های AI و رباتیک</code> یا <code>🧠 مدل‌های نسل جدید</code> یا <code>🌍 آینده با AI</code>)
   2. تیتر قلاب‌دار و جذاب (دقیق و بدون دروغ) داخل <b>...</b>
   3. ۲ خط روایت جذاب از اصل ماجرا
   4. <b>نکات کلیدی:</b> ۳ بولت کوتاه و خواندنی با ▪️
@@ -434,11 +437,13 @@ def main() -> int:
     feeds = config.get("feeds", [])
     max_posts = int(MAX_POSTS_OVERRIDE) if MAX_POSTS_OVERRIDE.isdigit() else int(config.get("max_posts_per_run", 2))
     min_score = int(config.get("min_score_to_publish", 7))
-    include_poll = (
-        INCLUDE_POLL_ENV in ("1", "true", "yes")
-        if INCLUDE_POLL_ENV
-        else bool(config.get("include_poll_by_default", True))
-    )
+    if INCLUDE_POLL_ENV:
+        include_poll = INCLUDE_POLL_ENV in ("1", "true", "yes")
+    else:
+        # On scheduled runs, send 1 interactive poll per day (evening run >= 16:00 UTC)
+        include_poll = bool(config.get("include_poll_by_default", True)) and (
+            datetime.now(timezone.utc).hour >= 16
+        )
 
     print(f"[INFO] Checking {len(feeds)} RSS feeds (max_posts={max_posts}, include_poll={include_poll})...")
     candidates = collect_new_items(feeds, seen_urls)
@@ -496,9 +501,7 @@ def main() -> int:
                 send_telegram_poll(poll["question"], poll["options"])
                 print(f"[OK] Published interactive poll to {TELEGRAM_CHANNEL_ID}")
 
-    for item in candidates:
-        seen_urls.add(item["url"])
-
+    # Only mark actually published URLs as seen so great runner-up stories remain available for the next daily slot
     state["seen_urls"] = list(seen_urls)[-800:]
     state["last_run"] = datetime.now(timezone.utc).isoformat()
     if not DRY_RUN:

@@ -1,6 +1,6 @@
 {
-  "max_posts_per_run": 2,
-  "min_score_to_publish": 8,
+  "max_posts_per_run": 1,
+  "min_score_to_publish": 6,
   "include_poll_by_default": true,
   "feeds": [
     {
@@ -29,9 +29,34 @@
       "category": "Scientific Discoveries"
     },
     {
+      "name": "Quanta Magazine",
+      "url": "https://api.quantamagazine.org/feed/",
+      "category": "Math, Physics & AI Science"
+    },
+    {
+      "name": "IEEE Spectrum (AI & Robotics)",
+      "url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+      "category": "Robotics & Mega-Projects"
+    },
+    {
       "name": "TechCrunch (AI)",
       "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
       "category": "Mega-Projects & Industry"
+    },
+    {
+      "name": "Ars Technica (AI)",
+      "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+      "category": "Tech, Chips & AI"
+    },
+    {
+      "name": "The Verge (AI)",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "category": "AI News & Future"
+    },
+    {
+      "name": "Wired (AI)",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "category": "AI Society & Deep Stories"
     },
     {
       "name": "LessWrong (AI Alignment)",
@@ -46,7 +71,12 @@
     {
       "name": "Simon Willison (AI)",
       "url": "https://simonwillison.net/tags/ai/atom/",
-      "category": "AI Incidents & Analysis"
+      "category": "AI Engineering & Incidents"
+    },
+    {
+      "name": "arXiv AI (cs.AI)",
+      "url": "https://rss.arxiv.org/rss/cs.AI",
+      "category": "Academic Breakthroughs"
     }
   ]
 }
